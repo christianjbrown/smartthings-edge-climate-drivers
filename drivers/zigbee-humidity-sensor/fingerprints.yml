@@ -1,0 +1,6 @@
+zigbeeManufacturer:
+  - id: "SONOFF/SNZB-02DR2"
+    deviceLabel: "SONOFF SNZB-02DR2"
+    manufacturer: SONOFF
+    model: SNZB-02DR2
+    deviceProfileName: humidity-temp-battery

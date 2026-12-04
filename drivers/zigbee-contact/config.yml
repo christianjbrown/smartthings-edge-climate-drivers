@@ -1,0 +1,8 @@
+name: 'Zigbee Contact (forwarding)'
+packageKey: 'zigbee-contact-forwarding'
+permissions:
+  zigbee: {}
+  lan: {}
+  discovery: {}
+description: "SmartThings driver for Zigbee contact devices, also forwarding temperature and humidity readings to a receiver on the home network"
+vendorSupportInformation: "https://support.smartthings.com"

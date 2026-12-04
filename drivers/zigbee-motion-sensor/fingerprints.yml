@@ -1,0 +1,6 @@
+zigbeeManufacturer:
+  - id: Samjin/motion
+    deviceLabel: Motion Sensor
+    manufacturer: Samjin
+    model: motion
+    deviceProfileName: motion-temp-battery

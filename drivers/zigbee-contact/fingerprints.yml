@@ -1,0 +1,6 @@
+zigbeeManufacturer:
+  - id: CentraLite/3321-S
+    deviceLabel: Multipurpose Sensor
+    manufacturer: CentraLite
+    model: 3321-S
+    deviceProfileName: multi-sensor

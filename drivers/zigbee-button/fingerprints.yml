@@ -1,0 +1,6 @@
+zigbeeManufacturer:
+  - id: SmartSense/button
+    deviceLabel: Button
+    manufacturer: Samjin
+    model: button
+    deviceProfileName: one-button-temp-battery

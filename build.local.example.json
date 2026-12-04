@@ -1,0 +1,5 @@
+{
+  "receiverAddress": "192.168.x.x:8099",
+  "channelId": "<your driver channel id>",
+  "hubId": "<your hub id>"
+}

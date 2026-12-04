@@ -1,0 +1,8 @@
+name: 'Zigbee Button (forwarding)'
+packageKey: 'zigbee-button-forwarding'
+permissions:
+  zigbee: {}
+  lan: {}
+  discovery: {}
+description: "SmartThings driver for Zigbee button devices, also forwarding temperature and humidity readings to a receiver on the home network"
+vendorSupportInformation: "https://support.smartthings.com"
