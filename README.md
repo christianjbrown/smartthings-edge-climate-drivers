@@ -81,7 +81,8 @@ tools/check.sh
 ```
 
 Runs the forwarder's unit tests on Lua 5.3 (through [lupa](https://github.com/scoder/lupa), via `uv`) and
-checks every driver still loads the forwarder.
+checks every driver still loads the forwarder. CI runs the same script on every pull request, and
+`.githooks/pre-push` runs it before anything leaves your machine.
 
 ## License
 
