@@ -4,6 +4,11 @@ SmartThings' own Zigbee drivers, each with **one extra line**, so every temperat
 your sensors report also goes to a little receiver on your home network. From there it can go wherever
 you like (a database, a website, a spreadsheet), without the SmartThings cloud API.
 
+Need a receiver? [smartthings-relay](https://github.com/christianjbrown/smartthings-relay) is one: a tiny
+Docker app for a Raspberry Pi that batches the readings up and hands them to
+[a cloud function](https://github.com/christianjbrown/cloud-run-function-smartthings-readings-php) every
+few minutes. 🥧
+
 Everything else is SmartThings' driver exactly as they ship it: buttons still click, doors still open,
 automations still run on the hub. If the receiver is down, the readings just don't get forwarded. 🤷
 
