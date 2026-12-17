@@ -3,6 +3,7 @@
 local event_reading = require "climate_forwarder.event_reading"
 local event_observer = require "climate_forwarder.event_observer"
 local http_poster = require "climate_forwarder.http_poster"
+local lua_attribute_handling = require "climate_forwarder.lua_attribute_handling"
 local reading_forwarder = require "climate_forwarder.reading_forwarder"
 
 local function eq(actual, expected, what)
@@ -113,5 +114,14 @@ assert(warnings[1]:find("500"), "with the status")
 reading_forwarder(function() error("boom") end, encode, run_now, "http://x/readings")(device, "humidity", 64)
 eq(#warnings, 2, "warns when posting throws")
 assert(warnings[2]:find("boom"), "with the error")
+
+-- lua_attribute_handling
+local template = { default_handler_opts = { native_capability_attrs_enabled = true, other = "kept" } }
+lua_attribute_handling(template)
+eq(template.default_handler_opts.native_capability_attrs_enabled, false, "turns native attribute handling off")
+eq(template.default_handler_opts.other, "kept", "keeps the driver's other options")
+template = {}
+lua_attribute_handling(template)
+eq(template.default_handler_opts.native_capability_attrs_enabled, false, "works without options registered")
 
 print("all forwarder tests passed")

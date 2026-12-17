@@ -48,6 +48,10 @@ It posts on its own task with a short timeout, so a slow or missing receiver nev
 It also adds a `driverSwitched` handler, so a device moved over from SmartThings' own driver comes up
 working instead of marked `NONFUNCTIONAL`.
 
+And it turns off `native_capability_attrs_enabled`. With that on, the hub firmware takes over
+temperature reports after the first one and never calls the driver again, so the forwarder would see
+exactly one reading per device and then silence. 🤐
+
 ## Building and installing 🔨
 
 You need the [SmartThings CLI](https://github.com/SmartThingsCommunity/smartthings-cli), logged in, and a

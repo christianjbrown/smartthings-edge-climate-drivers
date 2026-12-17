@@ -14,6 +14,7 @@ local ltn12 = require "ltn12"
 local event_observer = require "climate_forwarder.event_observer"
 local event_reading = require "climate_forwarder.event_reading"
 local http_poster = require "climate_forwarder.http_poster"
+local lua_attribute_handling = require "climate_forwarder.lua_attribute_handling"
 local reading_forwarder = require "climate_forwarder.reading_forwarder"
 local receiver_address = require "climate_forwarder.receiver_address"
 
@@ -31,6 +32,7 @@ local function install(template)
   local post = http_poster(cosock.asyncify "socket.http", ltn12, cosock.socket.tcp)
   local forward = reading_forwarder(post, json.encode, cosock.spawn, string.format(READINGS_URL_FORMAT, receiver_address))
   capabilities.emit_event = event_observer(capabilities.emit_event, event_reading, forward)
+  lua_attribute_handling(template)
 
   template.lifecycle_handlers = template.lifecycle_handlers or {}
   template.lifecycle_handlers.driverSwitched = template.lifecycle_handlers.driverSwitched or driver_switched
